@@ -52,3 +52,64 @@ document.querySelector('#zoomIn').onclick=()=>{scale=Math.min(1.4,scale+.1);rend
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));const v=b.dataset.view;if(v==='chain'){current='closed';goal='transition'}else if(v==='concepts'){current='half';goal='escape'}else{goal='all'}renderSituations();renderMap()});
 window.addEventListener('resize',()=>renderMap());renderMap();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));}
+
+// --- KODA Academy V1 product layer (front-end demonstrator) ---
+const lessonModal=document.querySelector('#lessonModal');
+const appState=JSON.parse(localStorage.getItem('kodaV1State')||'{"favorites":[],"completed":["closed","posture","arm"],"history":[]}');
+let activeLessonId='triangle',playerTimer=null,playerSeconds=0;
+const allNodes=()=>Object.entries(systems).flatMap(([system,s])=>s.nodes.map(n=>({...n,system,systemLabel:s.label,duration:n.id==='triangle'?'08:42':n.id==='armbar'?'07:18':n.id==='frame'?'06:55':'05:40'})));
+const saveState=()=>{localStorage.setItem('kodaV1State',JSON.stringify(appState));updateMemberUI()};
+const flash=(message)=>{toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)};
+const findLesson=id=>allNodes().find(n=>n.id===id)||allNodes()[0];
+
+function lessonCard(n){return `<article class="lesson-card" data-lesson="${n.id}"><div class="lesson-thumb"><span>${n.tag} · ${n.duration}</span></div><div class="lesson-body"><h4>${n.label}</h4><p>${n.description}</p><div><span>${n.systemLabel}</span><span>${n.level}</span></div></div></article>`}
+function bindLessonCards(root=document){root.querySelectorAll('[data-lesson]').forEach(el=>el.onclick=()=>openLesson(el.dataset.lesson))}
+function renderRecommendations(){const picks=['triangle','armbar','frame'].map(findLesson);document.querySelector('#recommendations').innerHTML=picks.map(lessonCard).join('');bindLessonCards(document.querySelector('#recommendations'))}
+function updateMemberUI(){
+  const favNodes=appState.favorites.map(findLesson).filter(Boolean);
+  document.querySelector('#favoriteCount').textContent=favNodes.length;
+  document.querySelector('#completedCount').textContent=appState.completed.length;
+  const progress=Math.min(100,Math.round(appState.completed.length/allNodes().length*100));
+  document.querySelector('#overallProgress').textContent=progress+'%';
+  document.querySelector('.metric-bar i').style.width=progress+'%';
+  const grid=document.querySelector('#favoritesGrid'),empty=document.querySelector('#favoritesEmpty');
+  grid.innerHTML=favNodes.map(lessonCard).join('');empty.style.display=favNodes.length?'none':'block';bindLessonCards(grid);
+  const history=document.querySelector('#historyList');
+  history.innerHTML=(appState.history.length?appState.history:[{id:'triangle',at:'Aujourd’hui, 07:14'},{id:'arm',at:'Hier, 21:40'},{id:'closed',at:'9 juillet, 18:22'}]).map(h=>{const n=findLesson(h.id);return `<div class="history-row"><div class="history-icon">▶</div><div><strong>${n.label}</strong><small>${n.systemLabel} · ${n.tag}</small></div><time>${h.at}</time></div>`}).join('');
+}
+function openLesson(id){
+  const n=findLesson(id); activeLessonId=n.id; playerSeconds=0; clearInterval(playerTimer);playerTimer=null;
+  document.querySelector('#lessonType').textContent=n.tag;
+  document.querySelector('#lessonTitle').textContent=n.label;
+  document.querySelector('#lessonDescription').textContent=n.description;
+  document.querySelector('#lessonLevel').textContent=n.level;
+  document.querySelector('#lessonDuration').textContent=n.duration;
+  document.querySelector('#lessonSystem').textContent=n.systemLabel;
+  document.querySelector('#lessonObjective').textContent=`Comprendre quand utiliser ${n.label.toLowerCase()} et l’intégrer dans une chaîne de décisions fiable.`;
+  document.querySelector('#lessonKeys').innerHTML=n.keys.map(k=>`<li>${k}</li>`).join('');
+  const reaction=n.reactions?.[0]||'Revenir à la carte';document.querySelector('#nextLesson').innerHTML=`${reaction} <b>↗</b>`;
+  const fav=appState.favorites.includes(n.id),done=appState.completed.includes(n.id);
+  document.querySelector('#favoriteLesson').classList.toggle('active',fav);document.querySelector('#favoriteLesson').textContent=fav?'♥ Dans mes favoris':'♡ Ajouter aux favoris';
+  document.querySelector('#completeLesson').classList.toggle('active',done);document.querySelector('#completeLesson').textContent=done?'✓ Leçon terminée':'✓ Marquer comme terminée';
+  document.querySelector('#playerProgress').style.width='0%';document.querySelector('#playerTime').textContent='00:00';document.querySelector('#playToggle').textContent='▶';
+  const now=new Date();const at=`Aujourd’hui, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;appState.history=[{id:n.id,at},...appState.history.filter(x=>x.id!==n.id)].slice(0,12);saveState();lessonModal.showModal();
+}
+function secondsToClock(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function togglePlayer(){
+  const duration=522,button=document.querySelector('#playToggle');
+  if(playerTimer){clearInterval(playerTimer);playerTimer=null;button.textContent='▶';return}
+  button.textContent='Ⅱ';playerTimer=setInterval(()=>{playerSeconds++;document.querySelector('#playerTime').textContent=secondsToClock(playerSeconds);document.querySelector('#playerProgress').style.width=Math.min(100,playerSeconds/duration*100)+'%';if(playerSeconds>=duration){clearInterval(playerTimer);playerTimer=null;button.textContent='↻'}},1000)
+}
+
+document.querySelector('#playToggle').onclick=togglePlayer;
+document.querySelector('#favoriteLesson').onclick=()=>{const i=appState.favorites.indexOf(activeLessonId);if(i>=0)appState.favorites.splice(i,1);else appState.favorites.push(activeLessonId);saveState();openLesson(activeLessonId);flash(i>=0?'Favori retiré.':'Technique ajoutée aux favoris.')};
+document.querySelector('#completeLesson').onclick=()=>{if(!appState.completed.includes(activeLessonId))appState.completed.push(activeLessonId);saveState();document.querySelector('#completeLesson').classList.add('active');document.querySelector('#completeLesson').textContent='✓ Leçon terminée';flash('Progression enregistrée.')};
+document.querySelector('#nextLesson').onclick=()=>{lessonModal.close();document.querySelector('#gps').scrollIntoView({behavior:'smooth'});flash('Connexion affichée dans le GPS KODA.')};
+document.querySelectorAll('.detail-panel .btn.full').forEach(b=>b.onclick=()=>openLesson(document.querySelector('.map-node.active strong')?.textContent==='Triangle'?'triangle':systems[current].nodes[0].id));
+document.querySelector('#continueLesson').onclick=()=>openLesson('triangle');
+document.querySelector('#demoLogin').onclick=()=>{document.querySelector('#dashboard').scrollIntoView({behavior:'smooth'});flash('Mode membre démo activé.')};
+document.querySelector('#openMapFromDashboard').onclick=()=>document.querySelector('#gps').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('[data-member-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-member-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[data-member-view]').forEach(v=>v.classList.toggle('active',v.dataset.memberView===btn.dataset.memberTab))});
+document.querySelectorAll('.path-card button').forEach((b,i)=>b.onclick=()=>openLesson(i===1?'triangle':i===2?'under':'frames'));
+lessonModal.addEventListener('close',()=>{clearInterval(playerTimer);playerTimer=null});
+renderRecommendations();updateMemberUI();bindLessonCards();

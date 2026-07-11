@@ -17,8 +17,8 @@
   <div class="noise"></div>
   <header class="topbar">
     <a class="brand" href="#accueil"><img src="assets/koda-logo.jpeg" alt="KODA Jiu-Jitsu"><span>ACADEMY</span></a>
-    <nav class="desktop-nav"><a href="#gps">GPS Jiu-Jitsu</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a></nav>
-    <div class="top-actions"><button class="btn ghost" data-open="login">Connexion</button><button class="btn light" data-open="subscribe">Essayer 7 jours</button></div>
+    <nav class="desktop-nav"><a href="#gps">GPS Jiu-Jitsu</a><a href="#dashboard">Mon espace</a><a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a></nav>
+    <div class="top-actions"><button class="btn ghost" id="demoLogin">Mode démo</button><button class="btn light" data-open="subscribe">Essayer 7 jours</button></div>
   </header>
 
   <main>
@@ -77,6 +77,32 @@
       </div>
     </section>
 
+
+    <section id="dashboard" class="member-section section">
+      <div class="member-shell">
+        <aside class="member-nav">
+          <div class="member-profile"><span>OG</span><div><strong>Olivier</strong><small>Ceinture blanche · 2 barrettes</small></div></div>
+          <button class="active" data-member-tab="overview">Vue d’ensemble</button>
+          <button data-member-tab="learning">Mes parcours</button>
+          <button data-member-tab="favorites">Mes favoris</button>
+          <button data-member-tab="history">Historique</button>
+          <div class="member-streak"><small>SÉRIE EN COURS</small><strong><span id="streakCount">4</span> jours</strong><p>Étudiez une leçon aujourd’hui pour continuer.</p></div>
+        </aside>
+        <div class="member-main">
+          <div class="member-topline"><div><span class="kicker">ESPACE MEMBRE V1</span><h2>Bonjour Olivier.</h2><p>Reprenez là où vous vous êtes arrêté et construisez votre jeu, connexion après connexion.</p></div><button class="btn dark" id="continueLesson">▶ Continuer ma leçon</button></div>
+          <div class="member-view active" data-member-view="overview">
+            <div class="stats-grid"><article><small>PROGRESSION GLOBALE</small><strong id="overallProgress">18%</strong><div class="metric-bar"><i style="width:18%"></i></div></article><article><small>LEÇONS TERMINÉES</small><strong id="completedCount">3</strong><span>sur 42 disponibles</span></article><article><small>TEMPS D’ÉTUDE</small><strong id="studyTime">1 h 26</strong><span>cette semaine</span></article><article><small>FAVORIS</small><strong id="favoriteCount">0</strong><span>techniques sauvegardées</span></article></div>
+            <div class="resume-card"><div class="resume-visual"><span>02</span><b>GARDE FERMÉE CONNECTÉE</b></div><div class="resume-copy"><small>PARCOURS EN COURS</small><h3>Triangle : créer l’angle avant de fermer</h3><p>Vous avez étudié le contrôle de posture. Passez maintenant à l’isolement du bras et au changement d’angle.</p><div class="resume-progress"><i style="width:36%"></i></div><span>4 leçons sur 11</span><button class="btn light" data-lesson="triangle">Reprendre · 08:42</button></div></div>
+            <div class="recommend-head"><div><small>RECOMMANDÉ POUR VOUS</small><h3>Votre prochaine connexion logique</h3></div><button class="text-button" id="openMapFromDashboard">Voir sur la carte ↗</button></div>
+            <div class="lesson-grid" id="recommendations"></div>
+          </div>
+          <div class="member-view" data-member-view="learning"><div class="empty-state"><span>⌘</span><h3>Vos parcours KODA</h3><p>Garde fermée connectée est commencé à 36 %. Les autres parcours se débloquent progressivement.</p></div></div>
+          <div class="member-view" data-member-view="favorites"><div class="lesson-grid" id="favoritesGrid"></div><div class="empty-state" id="favoritesEmpty"><span>♡</span><h3>Aucun favori pour le moment</h3><p>Ajoutez une technique depuis une fiche de leçon ou la carte mentale.</p></div></div>
+          <div class="member-view" data-member-view="history"><div class="history-list" id="historyList"></div></div>
+        </div>
+      </div>
+    </section>
+
     <section id="methode" class="section method-section">
       <div class="section-head"><div><span class="kicker">APPRENDRE PAR CONNEXIONS</span><h2>Une architecture,<br>pas un catalogue.</h2></div><p>Chaque vidéo est un nœud d’un système. Vous voyez ses prérequis, ses réactions adverses, ses alternatives et sa place dans un enchaînement complet.</p></div>
       <div class="feature-grid">
@@ -106,7 +132,16 @@
 
   <dialog id="subscribe" class="modal"><button class="modal-close" data-close>×</button><div class="modal-logo">K</div><span class="kicker">REJOINDRE KODA ACADEMY</span><h2>Construisez votre jeu.</h2><p>7 jours gratuits pour explorer la carte et commencer votre premier parcours.</p><form><label>Prénom<input required placeholder="Votre prénom"></label><label>E-mail<input required type="email" placeholder="vous@exemple.fr"></label><button class="btn light large full" type="submit">Continuer vers le paiement</button></form><small>Prototype : connexion Stripe Checkout à réaliser.</small></dialog>
   <dialog id="login" class="modal"><button class="modal-close" data-close>×</button><div class="modal-logo">K</div><span class="kicker">ESPACE MEMBRE</span><h2>Bon retour.</h2><form><label>E-mail<input required type="email" placeholder="vous@exemple.fr"></label><label>Mot de passe<input required type="password" placeholder="••••••••"></label><button class="btn light large full" type="submit">Se connecter</button></form></dialog>
-  <div id="toast" class="toast">Prototype KODA — connexion Stripe à réaliser.</div>
+
+  <dialog id="lessonModal" class="lesson-modal">
+    <button class="modal-close" data-close>×</button>
+    <div class="lesson-layout">
+      <div class="lesson-player"><div class="player-stage"><div class="player-koda">KODA</div><button id="playToggle">▶</button><div class="player-controls"><span id="playerTime">00:00</span><div><i id="playerProgress"></i></div><span id="playerDuration">08:42</span></div></div><div class="lesson-actions"><button id="favoriteLesson">♡ Ajouter aux favoris</button><button id="completeLesson">✓ Marquer comme terminée</button></div></div>
+      <div class="lesson-copy"><span class="detail-type" id="lessonType">TECHNIQUE CLÉ</span><h2 id="lessonTitle">Triangle</h2><p id="lessonDescription"></p><div class="lesson-meta"><span id="lessonLevel"></span><span id="lessonDuration"></span><span id="lessonSystem"></span></div><h4>Objectif de la leçon</h4><p id="lessonObjective"></p><h4>Points clés</h4><ul id="lessonKeys"></ul><h4>Connexion suivante</h4><button class="next-node" id="nextLesson">Omoplata si l’adversaire posture <b>↗</b></button></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast">Action enregistrée.</div>
   <script src="app.js"></script>
 </body>
 </html>
