@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050505" />
+  <title>KODA Academy — Le GPS du Jiu-Jitsu</title>
+  <meta name="description" content="KODA Academy relie positions, réactions, techniques et transitions dans une carte mentale interactive du Jiu-Jitsu." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#accueil"><img src="assets/koda-logo.jpeg" alt="KODA Jiu-Jitsu"><span>ACADEMY</span></a>
+    <nav class="desktop-nav"><a href="#gps">GPS Jiu-Jitsu</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a></nav>
+    <div class="top-actions"><button class="btn ghost" data-open="login">Connexion</button><button class="btn light" data-open="subscribe">Essayer 7 jours</button></div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>KODA KNOWLEDGE SYSTEM</div>
+        <h1>Ne mémorisez plus.<br><em>Comprenez.</em></h1>
+        <p>KODA transforme le Jiu-Jitsu en carte vivante. Chaque position mène aux réactions probables, aux réponses à fort pourcentage et aux transitions suivantes.</p>
+        <div class="hero-actions"><a class="btn light large" href="#gps">Explorer la carte</a><button class="text-button" data-open="subscribe">Créer mon jeu <span>↘</span></button></div>
+        <div class="trust-row"><div><strong>1 carte</strong><span>tout votre Jiu-Jitsu</span></div><div><strong>A → B → C</strong><span>enchaînements guidés</span></div><div><strong>24/7</strong><span>sur le tatami et après</span></div></div>
+      </div>
+      <div class="hero-map" aria-label="Aperçu du graphe KODA">
+        <div class="map-glow"></div>
+        <svg viewBox="0 0 700 700" role="img" aria-label="Carte mentale des techniques">
+          <g class="hero-lines"><path d="M350 350L195 225M350 350L505 225M350 350L180 455M350 350L520 455M195 225L115 120M195 225L275 105M505 225L590 120M180 455L95 560M180 455L270 590M520 455L610 560"/></g>
+          <g class="hero-nodes"><circle cx="350" cy="350" r="76" class="core"/><circle cx="195" cy="225" r="53"/><circle cx="505" cy="225" r="53"/><circle cx="180" cy="455" r="53"/><circle cx="520" cy="455" r="53"/><circle cx="115" cy="120" r="34"/><circle cx="275" cy="105" r="34"/><circle cx="590" cy="120" r="34"/><circle cx="95" cy="560" r="34"/><circle cx="270" cy="590" r="34"/><circle cx="610" cy="560" r="34"/></g>
+          <g class="hero-labels"><text x="350" y="344">JIU-JITSU</text><text x="350" y="365" class="small">KODA MAP</text><text x="195" y="230">GARDE</text><text x="505" y="230">PASSAGE</text><text x="180" y="460">CONTRÔLE</text><text x="520" y="460">SOUMISSION</text><text x="115" y="124" class="tiny">FERMÉE</text><text x="275" y="109" class="tiny">DEMI</text><text x="590" y="124" class="tiny">KNEE CUT</text><text x="95" y="564" class="tiny">MOUNT</text><text x="270" y="594" class="tiny">DOS</text><text x="610" y="564" class="tiny">TRIANGLE</text></g>
+        </svg>
+        <div class="pulse-card"><span class="pulse-dot"></span><div><small>CARTE ACTIVE</small><strong>342 connexions techniques</strong></div></div>
+      </div>
+    </section>
+
+    <section class="manifesto"><p>LE PROBLÈME DES PLATEFORMES VIDÉO</p><h2>Une liste vous montre quoi regarder.<br><em>Une carte vous montre quoi faire ensuite.</em></h2></section>
+
+    <section id="gps" class="gps-section">
+      <div class="gps-header">
+        <div><span class="kicker">LE GPS DU JIU-JITSU</span><h2>Où êtes-vous bloqué ?</h2><p>Choisissez une situation. KODA affiche les options, les réactions adverses et la continuité logique de votre jeu.</p></div>
+        <div class="view-switch"><button class="active" data-view="map">Carte</button><button data-view="chain">Chaîne</button><button data-view="concepts">Concepts</button></div>
+      </div>
+
+      <div class="gps-app">
+        <aside class="gps-sidebar">
+          <label class="search-box"><span>⌕</span><input id="techniqueSearch" placeholder="Rechercher une position, une défense…"></label>
+          <div class="sidebar-block"><span class="sidebar-label">JE SUIS</span><div class="situation-list" id="situationList"></div></div>
+          <div class="sidebar-block"><span class="sidebar-label">OBJECTIF</span><div class="goal-pills"><button class="active" data-goal="all">Tout</button><button data-goal="attack">Attaquer</button><button data-goal="escape">Sortir</button><button data-goal="transition">Transition</button></div></div>
+          <div class="current-path"><span>CHEMIN ACTIF</span><strong id="pathTitle">Garde fermée → Triangle</strong><small id="pathMeta">5 étapes · Tous niveaux</small><div class="path-progress"><i></i></div></div>
+        </aside>
+
+        <div class="gps-canvas" id="gpsCanvas">
+          <div class="canvas-toolbar"><div><span class="live-dot"></span><strong id="canvasTitle">Système Garde Fermée</strong></div><div><button id="zoomOut">−</button><span id="zoomValue">100%</span><button id="zoomIn">+</button><button id="resetView">Centrer</button></div></div>
+          <div class="mindmap" id="mindmap"></div>
+          <div class="legend"><span><i class="lg position"></i>Position</span><span><i class="lg reaction"></i>Réaction</span><span><i class="lg technique"></i>Technique</span><span><i class="lg transition"></i>Transition</span></div>
+        </div>
+
+        <aside class="detail-panel" id="detailPanel">
+          <button class="detail-close" id="detailClose">×</button>
+          <span class="detail-type" id="detailType">TECHNIQUE CLÉ</span>
+          <h3 id="detailTitle">Triangle</h3>
+          <p id="detailDescription">Cassez l’alignement, contrôlez un bras et créez l’angle avant de verrouiller.</p>
+          <div class="video-preview"><div class="video-lines"></div><button>▶</button><span>08:42</span></div>
+          <div class="detail-stats"><div><strong id="detailLevel">Débutant</strong><span>Niveau</span></div><div><strong id="detailSuccess">Haute</strong><span>Fiabilité</span></div><div><strong id="detailLinks">4</strong><span>Suites</span></div></div>
+          <div class="detail-section"><span>POINTS CLÉS</span><ul id="detailKeys"></ul></div>
+          <div class="detail-section"><span>SI L’ADVERSAIRE…</span><div id="detailReactions" class="reaction-links"></div></div>
+          <button class="btn light full">Voir la leçon complète</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="methode" class="section method-section">
+      <div class="section-head"><div><span class="kicker">APPRENDRE PAR CONNEXIONS</span><h2>Une architecture,<br>pas un catalogue.</h2></div><p>Chaque vidéo est un nœud d’un système. Vous voyez ses prérequis, ses réactions adverses, ses alternatives et sa place dans un enchaînement complet.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card dark-card"><span class="num">01</span><div class="feature-icon">◎</div><h3>Positionnez-vous</h3><p>Décrivez exactement la situation vécue au sparring.</p><div class="route"><span>Demi-garde</span><i></i><span>Dessous</span><i></i><span>Crossface</span></div></article>
+        <article class="feature-card"><span class="num">02</span><div class="feature-icon">⌘</div><h3>Lisez la réaction</h3><p>KODA anticipe les réponses les plus probables de l’adversaire.</p><div class="decision-mini"><span>Il posture</span><b>→</b><span>Omoplata</span></div><div class="decision-mini"><span>Il empile</span><b>→</b><span>Angle</span></div></article>
+        <article class="feature-card"><span class="num">03</span><div class="feature-icon">↗</div><h3>Construisez une chaîne</h3><p>Travaillez trois réponses connectées plutôt que dix techniques isolées.</p><div class="chain-mini"><span>Triangle</span><i></i><span>Armbar</span><i></i><span>Omoplata</span></div></article>
+      </div>
+    </section>
+
+    <section id="parcours" class="paths section black-section">
+      <div class="section-head light-head"><div><span class="kicker">PARCOURS KODA</span><h2>Des systèmes prêts<br>à mettre en jeu.</h2></div><p>Chaque parcours associe carte mentale, vidéos courtes, drills, quiz de décision et mission à tester au prochain entraînement.</p></div>
+      <div class="path-grid">
+        <article class="path-card"><span class="path-number">01</span><small>12 NŒUDS · DÉBUTANT</small><h3>Survivre et sortir</h3><p>Frames, alignement, récupération de garde et sorties prioritaires.</p><div class="path-line"><i></i><i></i><i></i><i></i></div><button>Ouvrir le système ↗</button></article>
+        <article class="path-card featured"><span class="path-number">02</span><small>18 NŒUDS · TOUS NIVEAUX</small><h3>Garde fermée connectée</h3><p>Posture, déséquilibre, triangle, armbar, omoplata et renversements.</p><div class="path-line"><i></i><i></i><i></i><i></i><i></i></div><button>Ouvrir le système ↗</button></article>
+        <article class="path-card"><span class="path-number">03</span><small>15 NŒUDS · INTERMÉDIAIRE</small><h3>Passage sous pression</h3><p>Headquarters, knee cut, smash pass et stabilisation.</p><div class="path-line"><i></i><i></i><i></i><i></i></div><button>Ouvrir le système ↗</button></article>
+      </div>
+    </section>
+
+    <section class="ai-section section"><div class="ai-console"><div class="ai-copy"><span class="kicker">KODA ASSIST</span><h2>Décrivez votre problème.<br>La carte trouve votre chemin.</h2><p>« Je suis en demi-garde dessous, il contrôle ma tête. »</p><div class="assistant-answer"><span>K</span><div><strong>Priorité : recréer un cadre avant de chercher le sweep.</strong><small>3 chemins recommandés · 2 erreurs détectées</small></div></div></div><div class="ai-path"><div><span>1</span><p><small>PRIORITÉ</small><strong>Frame sur la clavicule</strong></p></div><i></i><div><span>2</span><p><small>S’IL RECULE</small><strong>Underhook</strong></p></div><i></i><div><span>3</span><p><small>FINALISER</small><strong>Dogfight sweep</strong></p></div></div></div></section>
+
+    <section id="tarifs" class="pricing section"><div class="pricing-copy"><span class="kicker">ABONNEMENT SIMPLE</span><h2>Tout le système KODA.<br>Sans engagement.</h2><p>Accès à la carte interactive, aux chaînes techniques, aux vidéos et au suivi personnalisé.</p><ul><li>✓ GPS interactif du Jiu-Jitsu</li><li>✓ Toutes les vidéos reliées à la carte</li><li>✓ Parcours et chaînes par niveau</li><li>✓ Notes, favoris et progression</li><li>✓ Nouveaux systèmes chaque mois</li></ul></div><div class="price-card"><span class="popular">OFFRE FONDATEURS</span><div class="price"><strong>14,90 €</strong><span>/ mois</span></div><p>7 jours gratuits, puis prélèvement mensuel. Résiliable à tout moment.</p><button class="btn light large full" data-open="subscribe">Démarrer mon essai</button><small>Paiement sécurisé par Stripe · CB · Apple Pay</small><hr><div class="club-plan"><div><strong>Membre KODA Lacroix-Falgarde ?</strong><span>Accès Academy inclus dans l’adhésion Premium.</span></div><button>Activer mon accès</button></div></div></section>
+
+    <section class="cta"><img src="assets/koda-logo.jpeg" alt="KODA"><h2>Arrêtez de collectionner<br>des techniques.</h2><p>Commencez à construire votre Jiu-Jitsu.</p><button class="btn light large" data-open="subscribe">Explorer KODA Academy</button></section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand"><img src="assets/koda-logo.jpeg" alt="KODA"><span>ACADEMY</span></div><div><a href="#gps">GPS Jiu-Jitsu</a><a href="#methode">Méthode</a><a href="#parcours">Parcours</a></div><div><a href="#tarifs">Tarifs</a><a href="#">Mentions légales</a><a href="#">CGV</a></div><p>© 2026 KODA Jiu-Jitsu Academy</p></footer>
+
+  <dialog id="subscribe" class="modal"><button class="modal-close" data-close>×</button><div class="modal-logo">K</div><span class="kicker">REJOINDRE KODA ACADEMY</span><h2>Construisez votre jeu.</h2><p>7 jours gratuits pour explorer la carte et commencer votre premier parcours.</p><form><label>Prénom<input required placeholder="Votre prénom"></label><label>E-mail<input required type="email" placeholder="vous@exemple.fr"></label><button class="btn light large full" type="submit">Continuer vers le paiement</button></form><small>Prototype : connexion Stripe Checkout à réaliser.</small></dialog>
+  <dialog id="login" class="modal"><button class="modal-close" data-close>×</button><div class="modal-logo">K</div><span class="kicker">ESPACE MEMBRE</span><h2>Bon retour.</h2><form><label>E-mail<input required type="email" placeholder="vous@exemple.fr"></label><label>Mot de passe<input required type="password" placeholder="••••••••"></label><button class="btn light large full" type="submit">Se connecter</button></form></dialog>
+  <div id="toast" class="toast">Prototype KODA — connexion Stripe à réaliser.</div>
+  <script src="app.js"></script>
+</body>
+</html>
