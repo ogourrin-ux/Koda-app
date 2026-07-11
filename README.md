@@ -1,50 +1,39 @@
-# KODA Academy — V1 démonstrateur
+# KODA Academy — V1 Saison pilote
 
-Cette V1 est un site web responsive et installable (PWA) qui valide l’expérience produit de KODA Academy avant raccordement au backend.
+Cette version est conçue pour être utilisée d’abord par les adhérents KODA pendant la saison 2026–2027, puis enrichie selon les usages réels avant commercialisation.
 
-## Fonctionnalités déjà actives
+## Positionnement V1
 
-- GPS / mind map de Jiu-Jitsu avec trois systèmes : garde fermée, demi-garde dessous et side control dessous.
-- Navigation par objectif : attaque, sortie ou transition.
-- Fiches techniques et réactions adverses.
-- Espace membre : progression, série, recommandations, parcours, favoris et historique.
-- Lecteur de leçon simulé avec progression vidéo.
-- Favoris et leçons terminées sauvegardés localement dans le navigateur.
-- Modales d’inscription et de connexion.
-- PWA installable sur iPhone, iPad et Android.
+- prolongement numérique du dojo ;
+- cours de la semaine ;
+- tutoriels de base, dont « Nouer sa ceinture » ;
+- bibliothèque technique par positions ;
+- carte simple reliant les techniques ;
+- progression, favoris et historique ;
+- aucun module d’IA dans cette première version ;
+- aucune vente publique mise en avant pendant la saison pilote.
 
-## Limites volontaires de cette version
+## Fichiers
 
-Cette livraison est un démonstrateur front-end. Les comptes, paiements et vidéos ne sont pas encore connectés à des services réels. Les données sont stockées dans `localStorage` pour permettre une démonstration complète sans serveur.
+- `index.html` : structure du site ;
+- `styles.css` : charte graphique KODA ;
+- `app.js` : mind map, espace membre démo, favoris et progression locale ;
+- `manifest.webmanifest` et `service-worker.js` : installation PWA ;
+- `assets/` : logo et icônes.
 
-## Mise en ligne immédiate
+## Mise en ligne rapide
 
-Le dossier peut être déposé tel quel sur GitHub Pages, Netlify ou Cloudflare Pages. Le fichier d’entrée est `index.html`.
+Déposer tous les fichiers à la racine d’un dépôt GitHub puis activer GitHub Pages dans **Settings > Pages**.
 
-## Passage à la V1 de production
+## Passage en production
 
-Architecture conseillée :
+1. Next.js/React pour une base maintenable.
+2. Supabase Auth et PostgreSQL pour les comptes et contenus.
+3. Mux ou Cloudflare Stream pour les vidéos.
+4. Back-office très simple pour publier chaque semaine.
+5. Mesure des usages : comptes activés, actifs hebdomadaires, vidéos vues, complétion, retours.
+6. Stripe seulement lors de l’ouverture commerciale.
 
-- Next.js / React pour l’interface ;
-- React Flow pour le graphe à grande échelle ;
-- Supabase pour authentification, PostgreSQL et back-office ;
-- Mux ou Cloudflare Stream pour la vidéo ;
-- Stripe Billing pour le site ;
-- RevenueCat + StoreKit / Google Play Billing pour les applications ;
-- Capacitor pour générer les applications iOS et Android à partir du même socle.
+## Critère de réussite de la saison
 
-## Modèle de données minimal
-
-- `users`
-- `subscriptions`
-- `systems`
-- `nodes`
-- `connections`
-- `lessons`
-- `progress`
-- `favorites`
-- `watch_history`
-
-## Prochaine étape
-
-Migrer ce démonstrateur vers Next.js puis connecter Supabase. La structure éditoriale et l’expérience sont déjà validables avec cette V1.
+La V1 doit être régulièrement utilisée par les adhérents et facile à alimenter par l’équipe KODA. Toute fonction qui ne sert pas ces deux objectifs doit être repoussée.

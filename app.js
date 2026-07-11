@@ -113,3 +113,12 @@ document.querySelectorAll('[data-member-tab]').forEach(btn=>btn.onclick=()=>{doc
 document.querySelectorAll('.path-card button').forEach((b,i)=>b.onclick=()=>openLesson(i===1?'triangle':i===2?'under':'frames'));
 lessonModal.addEventListener('close',()=>{clearInterval(playerTimer);playerTimer=null});
 renderRecommendations();updateMemberUI();bindLessonCards();
+
+// Navigation spécifique à la saison pilote
+['heroMember','pilotAccess','ctaMember'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('click',()=>{
+    document.querySelector('#dashboard')?.scrollIntoView({behavior:'smooth'});
+    flash('Espace adhérent pilote ouvert.');
+  });
+});
