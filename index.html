@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050505" />
-  <title>KODA Academy — Le prolongement numérique du dojo</title>
-  <meta name="description" content="KODA Academy accompagne les adhérents toute la saison : cours de la semaine, bases, techniques, révisions et progression." />
+  <title>KODA Academy — Saison pilote</title>
+  <meta name="description" content="KODA Academy : cours de la semaine, fondamentaux, bibliothèque, systèmes et parcours de Jiu-Jitsu." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,150 +14,126 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="noise"></div>
+  <div class="grain"></div>
   <header class="topbar">
-    <a class="brand" href="#accueil"><img src="assets/koda-logo.jpeg" alt="KODA Jiu-Jitsu"><span>ACADEMY</span></a>
-    <nav class="desktop-nav"><a href="#semaine">Cette semaine</a><a href="#bases">Les bases</a><a href="#gps">Carte technique</a><a href="#dashboard">Mon espace</a><a href="#pilote">Projet pilote</a></nav>
-    <div class="top-actions"><button class="btn ghost" id="demoLogin">Espace adhérent</button><button class="btn light" data-open="subscribe">Activer mon accès</button></div>
+    <a class="brand" href="#top"><img src="assets/koda-logo.jpeg" alt="KODA Jiu-Jitsu"><span>ACADEMY</span></a>
+    <nav>
+      <a href="#fondamentaux">Fondamentaux</a>
+      <a href="#bibliotheque">Bibliothèque</a>
+      <a href="#systemes">Systèmes</a>
+      <a href="#parcours">Parcours</a>
+    </nav>
+    <button class="profile-button" id="openProfile"><span>OG</span><b>Mon espace</b></button>
   </header>
 
-  <main>
-    <section id="accueil" class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span>SAISON PILOTE 2026–2027</div>
-        <h1>Le dojo continue<br><em>après le cours.</em></h1>
-        <p>KODA Academy permet aux adhérents de revoir les techniques enseignées, consolider les fondamentaux et comprendre comment les mouvements s’enchaînent. La plateforme sera enrichie chaque semaine pendant toute la saison.</p>
-        <div class="hero-actions"><a class="btn light large" href="#semaine">Voir le cours de la semaine</a><button class="text-button" id="heroMember">Entrer dans mon espace <span>↘</span></button></div>
-        <div class="trust-row"><div><strong>1 saison</strong><span>pour tester et améliorer</span></div><div><strong>Chaque semaine</strong><span>les cours filmés et structurés</span></div><div><strong>Avec nos adhérents</strong><span>avant l’ouverture au public</span></div></div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <span class="eyebrow">SAISON PILOTE · KODA ACADEMY</span>
+        <h1>Train. Learn.<br><em>Connect.</em></h1>
+        <p>Revoyez les cours, maîtrisez les fondamentaux et comprenez comment les techniques s’enchaînent.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-open-lesson="arm-drag">▶ Reprendre le cours</button>
+          <a class="btn secondary" href="#systemes">Explorer les systèmes</a>
+        </div>
+        <div class="hero-meta"><span>Cette semaine</span><strong>Garde fermée · Arm drag</strong><small>4 leçons · 18 min</small></div>
       </div>
-      <div class="hero-map" aria-label="Aperçu du parcours KODA">
-        <div class="map-glow"></div>
-        <svg viewBox="0 0 700 700" role="img" aria-label="Carte des apprentissages KODA">
-          <g class="hero-lines"><path d="M350 350L195 225M350 350L505 225M350 350L180 455M350 350L520 455M195 225L115 120M195 225L275 105M505 225L590 120M180 455L95 560M180 455L270 590M520 455L610 560"/></g>
-          <g class="hero-nodes"><circle cx="350" cy="350" r="76" class="core"/><circle cx="195" cy="225" r="53"/><circle cx="505" cy="225" r="53"/><circle cx="180" cy="455" r="53"/><circle cx="520" cy="455" r="53"/><circle cx="115" cy="120" r="34"/><circle cx="275" cy="105" r="34"/><circle cx="590" cy="120" r="34"/><circle cx="95" cy="560" r="34"/><circle cx="270" cy="590" r="34"/><circle cx="610" cy="560" r="34"/></g>
-          <g class="hero-labels"><text x="350" y="344">KODA</text><text x="350" y="365" class="small">SAISON 01</text><text x="195" y="230">COURS</text><text x="505" y="230">BASES</text><text x="180" y="460">TECHNIQUES</text><text x="520" y="460">SYSTÈMES</text><text x="115" y="124" class="tiny">SEMAINE</text><text x="275" y="109" class="tiny">RÉVISIONS</text><text x="590" y="124" class="tiny">CEINTURE</text><text x="95" y="564" class="tiny">GARDE</text><text x="270" y="594" class="tiny">PASSAGE</text><text x="610" y="564" class="tiny">TRANSITIONS</text></g>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="fighter fighter-a"></div>
+        <div class="fighter fighter-b"></div>
+        <div class="hero-word">KODA</div>
+      </div>
+    </section>
+
+    <section class="continue-strip">
+      <div class="section-title-row"><div><span>CONTINUER</span><h2>Reprenez là où vous vous êtes arrêté</h2></div><button class="link-button">Voir tout →</button></div>
+      <article class="continue-card" data-open-lesson="arm-drag">
+        <div class="continue-art"><span class="badge">COURS DE LA SEMAINE</span><div class="mini-graph"><i></i><i></i><i></i><i></i></div></div>
+        <div class="continue-copy"><small>GARDE FERMÉE</small><h3>Créer l’arm drag</h3><p>Déplacer le coude hors de la ligne centrale et gagner l’angle.</p><div class="progress"><i style="width:42%"></i></div><span>42 % terminé · 05:40</span></div>
+        <button class="round-play">▶</button>
+      </article>
+    </section>
+
+    <section id="fondamentaux" class="catalog-section">
+      <div class="section-title-row"><div><span>BIEN DÉBUTER</span><h2>Fondamentaux</h2></div><button class="link-button">Voir les 12 tutoriels →</button></div>
+      <div class="card-row">
+        <article class="video-card" data-open-lesson="ceinture"><div class="card-art belt-art"><span class="duration">02:48</span><b>NOUER SA<br>CEINTURE</b></div><div class="card-info"><small>DÉBUTER</small><h3>Nouer sa ceinture</h3><p>La méthode simple et propre.</p></div></article>
+        <article class="video-card" data-open-lesson="kimono"><div class="card-art gi-art"><span class="duration">03:15</span><b>PRÉPARER<br>SON KIMONO</b></div><div class="card-info"><small>ÉQUIPEMENT</small><h3>Kimono et hygiène</h3><p>Avant et après l’entraînement.</p></div></article>
+        <article class="video-card" data-open-lesson="shrimp"><div class="card-art move-art"><span class="duration">04:10</span><b>HIP<br>ESCAPE</b></div><div class="card-info"><small>MOUVEMENT</small><h3>Le shrimp</h3><p>Créer de l’espace sous pression.</p></div></article>
+        <article class="video-card" data-open-lesson="bridge"><div class="card-art bridge-art"><span class="duration">04:42</span><b>BRIDGE &<br>FRAME</b></div><div class="card-info"><small>MOUVEMENT</small><h3>Bridge et frames</h3><p>Reprendre l’alignement.</p></div></article>
+      </div>
+    </section>
+
+    <section id="bibliotheque" class="catalog-section">
+      <div class="section-title-row"><div><span>TOUTES LES POSITIONS</span><h2>Bibliothèque</h2></div><button class="link-button">Explorer →</button></div>
+      <div class="position-grid">
+        <button class="position-card"><span>01</span><b>Debout</b><small>8 vidéos</small></button>
+        <button class="position-card active"><span>02</span><b>Garde fermée</b><small>14 vidéos</small></button>
+        <button class="position-card"><span>03</span><b>Demi-garde</b><small>11 vidéos</small></button>
+        <button class="position-card"><span>04</span><b>Side control</b><small>9 vidéos</small></button>
+        <button class="position-card"><span>05</span><b>Mount</b><small>7 vidéos</small></button>
+        <button class="position-card"><span>06</span><b>Back control</b><small>10 vidéos</small></button>
+      </div>
+    </section>
+
+    <section id="systemes" class="systems-section">
+      <div class="systems-copy">
+        <span class="eyebrow">LA SIGNATURE KODA</span>
+        <h2>Des techniques reliées.<br><em>Pas des vidéos isolées.</em></h2>
+        <p>Chaque système présente un point de départ, les réactions probables de l’adversaire et les transitions suivantes.</p>
+        <button class="btn primary" id="openMap">Ouvrir la carte technique</button>
+      </div>
+      <div class="system-map" id="systemMap">
+        <svg viewBox="0 0 760 520" aria-label="Système garde fermée">
+          <path d="M110 260 C210 260 210 130 320 130 M110 260 C210 260 210 390 320 390 M320 130 C450 130 450 80 560 80 M320 130 C450 130 450 205 560 205 M320 390 C450 390 450 315 560 315 M320 390 C450 390 450 440 560 440"/>
         </svg>
-        <div class="pulse-card"><span class="pulse-dot"></span><div><small>SAISON EN CONSTRUCTION</small><strong>Le contenu grandit avec le club</strong></div></div>
+        <button class="node root" style="left:7%;top:43%"><small>POSITION</small><b>Garde fermée</b></button>
+        <button class="node" style="left:37%;top:18%"><small>ENTRÉE</small><b>Arm drag</b></button>
+        <button class="node" style="left:37%;top:68%"><small>RÉACTION</small><b>Il posture</b></button>
+        <button class="node final" style="left:70%;top:8%" data-open-lesson="back-take"><small>TRANSITION</small><b>Prise de dos</b></button>
+        <button class="node final" style="left:70%;top:33%" data-open-lesson="armbar"><small>SOUMISSION</small><b>Armbar</b></button>
+        <button class="node final" style="left:70%;top:58%" data-open-lesson="triangle"><small>SOUMISSION</small><b>Triangle</b></button>
+        <button class="node final" style="left:70%;top:83%" data-open-lesson="omoplata"><small>TRANSITION</small><b>Omoplata</b></button>
       </div>
     </section>
 
-    <section class="manifesto"><p>NOTRE MÉTHODE</p><h2>Filmer ce qui est réellement enseigné.<br><em>Tester, écouter, améliorer pendant une saison.</em></h2></section>
-
-    
-    <section id="semaine" class="section week-section">
-      <div class="section-head"><div><span class="kicker">LE COURS DE CETTE SEMAINE</span><h2>Garde fermée :<br>casser la posture.</h2></div><p>Un thème court, quatre vidéos et un objectif concret à tester au prochain sparring.</p></div>
-      <div class="resume-card"><div class="resume-visual"><span>S01</span><b>18 MINUTES · 4 LEÇONS</b></div><div class="resume-copy"><small>THÈME DU 7 AU 13 SEPTEMBRE</small><h3>Arm drag → prise de dos → étranglement</h3><p>Révisez le cours de Yoan, identifiez les trois détails essentiels puis réalisez au moins une entrée en sparring.</p><div class="resume-progress"><i style="width:25%"></i></div><span>1 leçon sur 4 terminée</span><button class="btn light" data-lesson="arm">Commencer la révision</button></div></div>
-      <div class="lesson-grid">
-        <article class="lesson-card" data-lesson="posture"><div class="lesson-thumb"><span>01 · 04:20</span></div><div class="lesson-body"><h4>Casser la posture</h4><p>Connexion des genoux, contrôle de tête et gestion de la distance.</p><div><span>Fondamental</span><span>Débutant</span></div></div></article>
-        <article class="lesson-card" data-lesson="arm"><div class="lesson-thumb"><span>02 · 05:40</span></div><div class="lesson-body"><h4>Créer l’arm drag</h4><p>Déplacer le coude hors de la ligne centrale et gagner l’angle.</p><div><span>Technique</span><span>Tous niveaux</span></div></div></article>
-        <article class="lesson-card" data-lesson="back"><div class="lesson-thumb"><span>03 · 04:55</span></div><div class="lesson-body"><h4>Prendre le dos</h4><p>Ceinture de sécurité, connexion poitrine-dos et premier crochet.</p><div><span>Transition</span><span>Tous niveaux</span></div></div></article>
-      </div>
-    </section>
-
-    <section id="bases" class="section method-section">
-      <div class="section-head"><div><span class="kicker">BIEN DÉMARRER AU DOJO</span><h2>Les bases que chacun<br>doit pouvoir retrouver.</h2></div><p>Des tutoriels courts, utiles dès le premier cours et consultables toute l’année.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card dark-card"><span class="num">01</span><div class="feature-icon">∞</div><h3>Nouer sa ceinture</h3><p>Un tutoriel simple, filmé sous deux angles, à revoir avant le premier entraînement.</p><button class="text-button" data-lesson="closed">Voir le tutoriel ↗</button></article>
-        <article class="feature-card"><span class="num">02</span><div class="feature-icon">◫</div><h3>Préparer son kimono</h3><p>Choix de la taille, lavage, séchage, hygiène et matériel indispensable.</p><div class="decision-mini"><span>Kimono</span><b>+</b><span>Rashguard</span></div></article>
-        <article class="feature-card"><span class="num">03</span><div class="feature-icon">↘</div><h3>Mouvements fondamentaux</h3><p>Ukemi, shrimp, bridge et technical stand-up avant les systèmes complexes.</p><div class="chain-mini"><span>Bridge</span><i></i><span>Shrimp</span><i></i><span>Re-garde</span></div></article>
-      </div>
-    </section>
-<section id="gps" class="gps-section">
-      <div class="gps-header">
-        <div><span class="kicker">CARTE TECHNIQUE V1</span><h2>Comprendre comment les techniques s’articulent.</h2><p>Une carte simple relie les positions, réactions et transitions vues au club. Elle s’enrichira progressivement au fil des cours.</p></div>
-        <div class="view-switch"><button class="active" data-view="map">Carte</button><button data-view="chain">Chaîne</button><button data-view="concepts">Concepts</button></div>
-      </div>
-
-      <div class="gps-app">
-        <aside class="gps-sidebar">
-          <label class="search-box"><span>⌕</span><input id="techniqueSearch" placeholder="Rechercher une position, une défense…"></label>
-          <div class="sidebar-block"><span class="sidebar-label">JE SUIS</span><div class="situation-list" id="situationList"></div></div>
-          <div class="sidebar-block"><span class="sidebar-label">OBJECTIF</span><div class="goal-pills"><button class="active" data-goal="all">Tout</button><button data-goal="attack">Attaquer</button><button data-goal="escape">Sortir</button><button data-goal="transition">Transition</button></div></div>
-          <div class="current-path"><span>CHEMIN ACTIF</span><strong id="pathTitle">Garde fermée → Triangle</strong><small id="pathMeta">5 étapes · Tous niveaux</small><div class="path-progress"><i></i></div></div>
-        </aside>
-
-        <div class="gps-canvas" id="gpsCanvas">
-          <div class="canvas-toolbar"><div><span class="live-dot"></span><strong id="canvasTitle">Système Garde Fermée</strong></div><div><button id="zoomOut">−</button><span id="zoomValue">100%</span><button id="zoomIn">+</button><button id="resetView">Centrer</button></div></div>
-          <div class="mindmap" id="mindmap"></div>
-          <div class="legend"><span><i class="lg position"></i>Position</span><span><i class="lg reaction"></i>Réaction</span><span><i class="lg technique"></i>Technique</span><span><i class="lg transition"></i>Transition</span></div>
-        </div>
-
-        <aside class="detail-panel" id="detailPanel">
-          <button class="detail-close" id="detailClose">×</button>
-          <span class="detail-type" id="detailType">TECHNIQUE CLÉ</span>
-          <h3 id="detailTitle">Triangle</h3>
-          <p id="detailDescription">Cassez l’alignement, contrôlez un bras et créez l’angle avant de verrouiller.</p>
-          <div class="video-preview"><div class="video-lines"></div><button>▶</button><span>08:42</span></div>
-          <div class="detail-stats"><div><strong id="detailLevel">Débutant</strong><span>Niveau</span></div><div><strong id="detailSuccess">Haute</strong><span>Fiabilité</span></div><div><strong id="detailLinks">4</strong><span>Suites</span></div></div>
-          <div class="detail-section"><span>POINTS CLÉS</span><ul id="detailKeys"></ul></div>
-          <div class="detail-section"><span>SI L’ADVERSAIRE…</span><div id="detailReactions" class="reaction-links"></div></div>
-          <button class="btn light full">Voir la leçon complète</button>
-        </aside>
-      </div>
-    </section>
-
-
-    <section id="dashboard" class="member-section section">
-      <div class="member-shell">
-        <aside class="member-nav">
-          <div class="member-profile"><span>OG</span><div><strong>Olivier</strong><small>Ceinture blanche · 2 barrettes</small></div></div>
-          <button class="active" data-member-tab="overview">Vue d’ensemble</button>
-          <button data-member-tab="learning">Mes parcours</button>
-          <button data-member-tab="favorites">Mes favoris</button>
-          <button data-member-tab="history">Historique</button>
-          <div class="member-streak"><small>SÉRIE EN COURS</small><strong><span id="streakCount">4</span> jours</strong><p>Étudiez une leçon aujourd’hui pour continuer.</p></div>
-        </aside>
-        <div class="member-main">
-          <div class="member-topline"><div><span class="kicker">ESPACE MEMBRE V1</span><h2>Bonjour Olivier.</h2><p>Reprenez là où vous vous êtes arrêté et construisez votre jeu, connexion après connexion.</p></div><button class="btn dark" id="continueLesson">▶ Continuer ma leçon</button></div>
-          <div class="member-view active" data-member-view="overview">
-            <div class="stats-grid"><article><small>PROGRESSION GLOBALE</small><strong id="overallProgress">18%</strong><div class="metric-bar"><i style="width:18%"></i></div></article><article><small>LEÇONS TERMINÉES</small><strong id="completedCount">3</strong><span>sur 42 disponibles</span></article><article><small>TEMPS D’ÉTUDE</small><strong id="studyTime">1 h 26</strong><span>cette semaine</span></article><article><small>FAVORIS</small><strong id="favoriteCount">0</strong><span>techniques sauvegardées</span></article></div>
-            <div class="resume-card"><div class="resume-visual"><span>02</span><b>GARDE FERMÉE CONNECTÉE</b></div><div class="resume-copy"><small>PARCOURS EN COURS</small><h3>Triangle : créer l’angle avant de fermer</h3><p>Vous avez étudié le contrôle de posture. Passez maintenant à l’isolement du bras et au changement d’angle.</p><div class="resume-progress"><i style="width:36%"></i></div><span>4 leçons sur 11</span><button class="btn light" data-lesson="triangle">Reprendre · 08:42</button></div></div>
-            <div class="recommend-head"><div><small>RECOMMANDÉ POUR VOUS</small><h3>Votre prochaine connexion logique</h3></div><button class="text-button" id="openMapFromDashboard">Voir sur la carte ↗</button></div>
-            <div class="lesson-grid" id="recommendations"></div>
-          </div>
-          <div class="member-view" data-member-view="learning"><div class="empty-state"><span>⌘</span><h3>Vos parcours KODA</h3><p>Garde fermée connectée est commencé à 36 %. Les autres parcours se débloquent progressivement.</p></div></div>
-          <div class="member-view" data-member-view="favorites"><div class="lesson-grid" id="favoritesGrid"></div><div class="empty-state" id="favoritesEmpty"><span>♡</span><h3>Aucun favori pour le moment</h3><p>Ajoutez une technique depuis une fiche de leçon ou la carte mentale.</p></div></div>
-          <div class="member-view" data-member-view="history"><div class="history-list" id="historyList"></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="methode" class="section method-section">
-      <div class="section-head"><div><span class="kicker">APPRENDRE PAR CONNEXIONS</span><h2>Une architecture,<br>pas un catalogue.</h2></div><p>Chaque vidéo est un nœud d’un système. Vous voyez ses prérequis, ses réactions adverses, ses alternatives et sa place dans un enchaînement complet.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card dark-card"><span class="num">01</span><div class="feature-icon">◎</div><h3>Positionnez-vous</h3><p>Décrivez exactement la situation vécue au sparring.</p><div class="route"><span>Demi-garde</span><i></i><span>Dessous</span><i></i><span>Crossface</span></div></article>
-        <article class="feature-card"><span class="num">02</span><div class="feature-icon">⌘</div><h3>Lisez la réaction</h3><p>KODA anticipe les réponses les plus probables de l’adversaire.</p><div class="decision-mini"><span>Il posture</span><b>→</b><span>Omoplata</span></div><div class="decision-mini"><span>Il empile</span><b>→</b><span>Angle</span></div></article>
-        <article class="feature-card"><span class="num">03</span><div class="feature-icon">↗</div><h3>Construisez une chaîne</h3><p>Travaillez trois réponses connectées plutôt que dix techniques isolées.</p><div class="chain-mini"><span>Triangle</span><i></i><span>Armbar</span><i></i><span>Omoplata</span></div></article>
-      </div>
-    </section>
-
-    <section id="parcours" class="paths section black-section">
-      <div class="section-head light-head"><div><span class="kicker">PARCOURS KODA</span><h2>Des systèmes prêts<br>à mettre en jeu.</h2></div><p>Chaque parcours associe carte mentale, vidéos courtes, drills, quiz de décision et mission à tester au prochain entraînement.</p></div>
+    <section id="parcours" class="catalog-section">
+      <div class="section-title-row"><div><span>APPRENDRE DANS L’ORDRE</span><h2>Parcours</h2></div><button class="link-button">Voir tous les parcours →</button></div>
       <div class="path-grid">
-        <article class="path-card"><span class="path-number">01</span><small>12 NŒUDS · DÉBUTANT</small><h3>Survivre et sortir</h3><p>Frames, alignement, récupération de garde et sorties prioritaires.</p><div class="path-line"><i></i><i></i><i></i><i></i></div><button>Ouvrir le système ↗</button></article>
-        <article class="path-card featured"><span class="path-number">02</span><small>18 NŒUDS · TOUS NIVEAUX</small><h3>Garde fermée connectée</h3><p>Posture, déséquilibre, triangle, armbar, omoplata et renversements.</p><div class="path-line"><i></i><i></i><i></i><i></i><i></i></div><button>Ouvrir le système ↗</button></article>
-        <article class="path-card"><span class="path-number">03</span><small>15 NŒUDS · INTERMÉDIAIRE</small><h3>Passage sous pression</h3><p>Headquarters, knee cut, smash pass et stabilisation.</p><div class="path-line"><i></i><i></i><i></i><i></i></div><button>Ouvrir le système ↗</button></article>
+        <article class="path-card featured"><span class="path-index">01</span><small>DÉBUTANT · 10 LEÇONS</small><h3>Les indispensables du premier mois</h3><p>Posture, base, mouvements fondamentaux et premières sorties.</p><div class="path-progress"><i style="width:64%"></i></div><span>64 % terminé</span><button>Continuer →</button></article>
+        <article class="path-card"><span class="path-index">02</span><small>WHITE BELT · 12 LEÇONS</small><h3>Survivre et sortir</h3><p>Frames, pont, shrimp et récupération de garde.</p><div class="path-progress"><i style="width:20%"></i></div><span>20 % terminé</span><button>Continuer →</button></article>
+        <article class="path-card"><span class="path-index">03</span><small>TOUS NIVEAUX · 14 LEÇONS</small><h3>Garde fermée connectée</h3><p>Arm drag, prise de dos, triangle, armbar et omoplata.</p><div class="path-progress"><i style="width:8%"></i></div><span>8 % terminé</span><button>Commencer →</button></article>
       </div>
     </section>
-<section id="pilote" class="pricing section"><div class="pricing-copy"><span class="kicker">SAISON PILOTE KODA</span><h2>D’abord utile à nos adhérents.<br>Ensuite commercialisable.</h2><p>La première saison sert à construire le contenu, observer les usages et valider ce qui aide réellement les pratiquants à progresser.</p><ul><li>✓ Accès inclus pour les adhérents pilotes</li><li>✓ Nouveau contenu chaque semaine</li><li>✓ Retours réguliers des élèves et du professeur</li><li>✓ Mesure des vidéos vues et des parcours terminés</li><li>✓ Préparation d’une offre publique pour la saison suivante</li></ul></div><div class="price-card"><span class="popular">OBJECTIF SAISON 01</span><div class="price"><strong>Tester</strong><span> · apprendre · améliorer</span></div><p>Pas de promesse irréaliste : une plateforme volontairement simple, alimentée au rythme du dojo et conçue pour arriver au bout.</p><button class="btn light large full" id="pilotAccess">Accéder au mode adhérent</button><small>Accès pilote réservé aux membres KODA</small><hr><div class="club-plan"><div><strong>Après validation</strong><span>Ouverture par abonnement au public ou aux clubs partenaires.</span></div><button>Prévue saison 02</button></div></div></section>
 
-    <section class="cta"><img src="assets/koda-logo.jpeg" alt="KODA"><h2>Une saison pour construire<br>la bonne plateforme.</h2><p>Avec les adhérents, au rythme des cours, jusqu’à un produit réellement utile.</p><button class="btn light large" id="ctaMember">Entrer dans l’espace adhérent</button></section>
+    <section class="pilot-banner">
+      <div><span>SAISON PILOTE 2026–2027</span><h2>Une saison pour construire un produit réellement utilisé.</h2><p>Accès réservé aux adhérents KODA. Le contenu s’enrichit chaque semaine avant une ouverture commerciale.</p></div>
+      <div class="pilot-stats"><article><strong>1</strong><span>nouveau thème / semaine</span></article><article><strong>30+</strong><span>techniques visées</span></article><article><strong>100%</strong><span>testé au dojo</span></article></div>
+    </section>
   </main>
 
-  <footer class="footer"><div class="footer-brand"><img src="assets/koda-logo.jpeg" alt="KODA"><span>ACADEMY</span></div><div><a href="#semaine">Cette semaine</a><a href="#bases">Les bases</a><a href="#gps">Carte technique</a></div><div><a href="#pilote">Projet pilote</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></div><p>© 2026 KODA Jiu-Jitsu Academy</p></footer>
-
-  <dialog id="subscribe" class="modal"><button class="modal-close" data-close>×</button><div class="modal-logo">K</div><span class="kicker">ACTIVER MON ACCÈS ADHÉRENT</span><h2>Bienvenue dans la saison pilote.</h2><p>Utilisez l’adresse e-mail communiquée lors de votre adhésion KODA.</p><form><label>Prénom<input required placeholder="Votre prénom"></label><label>E-mail<input required type="email" placeholder="vous@exemple.fr"></label><button class="btn light large full" type="submit">Activer mon compte</button></form><small>Prototype : connexion à la base adhérents à réaliser.</small></dialog>
-  <dialog id="login" class="modal"><button class="modal-close" data-close>×</button><div class="modal-logo">K</div><span class="kicker">ESPACE MEMBRE</span><h2>Bon retour.</h2><form><label>E-mail<input required type="email" placeholder="vous@exemple.fr"></label><label>Mot de passe<input required type="password" placeholder="••••••••"></label><button class="btn light large full" type="submit">Se connecter</button></form></dialog>
+  <nav class="mobile-nav">
+    <a href="#top" class="active"><span>⌂</span>Accueil</a>
+    <a href="#bibliotheque"><span>▦</span>Bibliothèque</a>
+    <a href="#systemes"><span>⌘</span>Systèmes</a>
+    <button id="mobileProfile"><span>◉</span>Mon espace</button>
+  </nav>
 
   <dialog id="lessonModal" class="lesson-modal">
-    <button class="modal-close" data-close>×</button>
-    <div class="lesson-layout">
-      <div class="lesson-player"><div class="player-stage"><div class="player-koda">KODA</div><button id="playToggle">▶</button><div class="player-controls"><span id="playerTime">00:00</span><div><i id="playerProgress"></i></div><span id="playerDuration">08:42</span></div></div><div class="lesson-actions"><button id="favoriteLesson">♡ Ajouter aux favoris</button><button id="completeLesson">✓ Marquer comme terminée</button></div></div>
-      <div class="lesson-copy"><span class="detail-type" id="lessonType">TECHNIQUE CLÉ</span><h2 id="lessonTitle">Triangle</h2><p id="lessonDescription"></p><div class="lesson-meta"><span id="lessonLevel"></span><span id="lessonDuration"></span><span id="lessonSystem"></span></div><h4>Objectif de la leçon</h4><p id="lessonObjective"></p><h4>Points clés</h4><ul id="lessonKeys"></ul><h4>Connexion suivante</h4><button class="next-node" id="nextLesson">Omoplata si l’adversaire posture <b>↗</b></button></div>
-    </div>
+    <button class="close" data-close>×</button>
+    <div class="player"><div class="player-mark">KODA</div><button id="playLesson">▶</button><div class="player-bar"><i></i></div></div>
+    <div class="lesson-body"><span id="lessonTag">COURS DE LA SEMAINE</span><h2 id="lessonTitle">Créer l’arm drag</h2><p id="lessonDescription">Déplacer le coude hors de la ligne centrale et gagner l’angle.</p><div class="lesson-meta"><b id="lessonDuration">05:40</b><b id="lessonLevel">Tous niveaux</b></div><h3>3 points clés</h3><ul id="lessonKeys"></ul><div class="lesson-actions"><button id="favoriteLesson">♡ Ajouter aux favoris</button><button id="completeLesson">✓ Marquer comme vu</button></div></div>
   </dialog>
 
-  <div id="toast" class="toast">Action enregistrée.</div>
+  <dialog id="profileModal" class="profile-modal">
+    <button class="close" data-close>×</button>
+    <div class="profile-head"><span>OG</span><div><small>MON ESPACE</small><h2>Bonjour Olivier</h2><p>Ceinture blanche · Saison pilote</p></div></div>
+    <div class="profile-stats"><article><strong id="completedValue">4</strong><span>leçons vues</span></article><article><strong id="favoriteValue">0</strong><span>favoris</span></article><article><strong>64%</strong><span>parcours débutant</span></article></div>
+    <div class="profile-list"><button>Continuer mon parcours <span>→</span></button><button>Mes favoris <span>→</span></button><button>Historique <span>→</span></button><button>Réglages <span>→</span></button></div>
+  </dialog>
+
+  <div class="toast" id="toast">Enregistré</div>
   <script src="app.js"></script>
 </body>
 </html>
